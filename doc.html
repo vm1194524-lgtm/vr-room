@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Room with A-Frame</title>
+  <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+</head>
+<body>
+  <a-scene background="color: #D9E8F0">
+    <a-box position="0 -0.05 -2" width="5" height="0.1" depth="4" color="#D8C2A8"></a-box>
+    <!-- Edit 2: back wall colour changed from #E7DFD2 to #5F7F6E -->
+    <a-box position="0 1.5 -4" width="5" height="3" depth="0.1" color="#5F7F6E"></a-box>
+    <a-box position="-2.5 1.5 -2" width="0.1" height="3" depth="4" color="#C5D0C9"></a-box>
+    <a-box position="2.5 1.5 -2" width="0.1" height="3" depth="4" color="#C5D0C9"></a-box>
+    <!-- Edit 1: chair moved from 0 0 -2 to 1 0 -2 -->
+    <a-entity id="chair" position="1 0 -2">
+      <a-box position="0 0.5 0" width="1" height="0.1" depth="1" color="#D94B45"></a-box>
+      <a-box position="0 1 -0.45" width="1" height="1" depth="0.1" color="#D94B45"></a-box>
+      <a-box position="-0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
+      <a-box position="0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1"color="#C93F39"></a-box>
+      <a-box position="-0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
+      <a-box position="0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
+    </a-entity>
+
+    <!-- Edit 3: extra interior details -->
+
+    <!-- Ceiling with wooden beams -->
+    <a-box position="0 3.05 -2" width="5" height="0.1" depth="4" color="#F4EEE3"></a-box>
+    <a-box position="0 2.93 -3.2" width="4.9" height="0.14" depth="0.14" color="#8A6242"></a-box>
+    <a-box position="0 2.93 -2" width="4.9" height="0.14" depth="0.14" color="#8A6242"></a-box>
+    <a-box position="0 2.93 -0.8" width="4.9" height="0.14" depth="0.14" color="#8A6242"></a-box>
+
+    <!-- Skirting boards -->
+    <a-box position="0 0.07 -3.93" width="4.9" height="0.14" depth="0.04" color="#F4EEE3"></a-box>
+    <a-box position="-2.43 0.07 -2" width="0.04" height="0.14" depth="4" color="#F4EEE3"></a-box>
+    <a-box position="2.43 0.07 -2" width="0.04" height="0.14" depth="4" color="#F4EEE3"></a-box>
+
+    <!-- Round rug and soft chair shadow -->
+    <a-circle position="0.7 0.01 -2.1" rotation="-90 0 0" radius="1.35" color="#B98A5E"></a-circle>
+    <a-circle position="0.7 0.015 -2.1" rotation="-90 0 0" radius="1.25" color="#F1E6D3"></a-circle>
+    <a-ring position="0.7 0.02 -2.1" rotation="-90 0 0" radius-inner="0.95" radius-outer="1.02" color="#5F7F6E"></a-ring>
+    <a-circle position="1 0.025 -2" rotation="-90 0 0" radius="0.62" color="#3A2A1E" opacity="0.25"></a-circle>
+
+    <!-- Cushion on the chair -->
+    <a-box position="1 0.8 -2.3" rotation="-15 0 8" width="0.48" height="0.44" depth="0.12" color="#F1E6D3"></a-box>
+
+    <!-- Window with curtains -->
+    <a-entity id="window" position="-1.05 1.7 -3.93">
+      <a-box width="1.5" height="1.4" depth="0.06" color="#F4EEE3"></a-box>
+      <a-plane position="0 0 0.035" width="1.36" height="1.26" material="shader: flat; color: #BFE3F2"></a-plane>
+      <a-circle position="0.36 0.32 0.037" radius="0.13" material="shader: flat; color: #FFE9A8"></a-circle>
+      <a-circle position="-0.3 -0.63 0.038" radius="0.42" theta-length="180" material="shader: flat; color: #9CBF95"></a-circle>
+      <a-circle position="0.3 -0.63 0.039" radius="0.34" theta-length="180" material="shader: flat; color: #7FA97C"></a-circle>
+      <a-box position="0 0 0.05" width="0.05" height="1.3" depth="0.04" color="#F4EEE3"></a-box>
+      <a-box position="0 0 0.05" width="1.4" height="0.05" depth="0.04" color="#F4EEE3"></a-box>
+      <a-box position="0 -0.74 0.1" width="1.6" height="0.06" depth="0.2" color="#8A6242"></a-box>
+      <a-cylinder position="0 0.86 0.14" rotation="0 0 90" radius="0.02" height="2" color="#8A6242"></a-cylinder>
+      <a-box position="-0.82 -0.1 0.14" width="0.26" height="1.9" depth="0.08" color="#E9C9A6"></a-box>
+      <a-box position="0.82 -0.1 0.14" width="0.26" height="1.9" depth="0.08" color="#E9C9A6"></a-box>
+    </a-entity>
+
+    <!-- Wall art -->
+    <a-entity id="wall-art" position="0.95 2 -3.93">
+      <a-box width="0.62" height="0.82" depth="0.05" color="#8A6242"></a-box>
+      <a-plane position="0 0 0.03" width="0.52" height="0.72" color="#F7F0E2"></a-plane>
+      <a-circle position="0 0.1 0.035" radius="0.15" color="#D9793F"></a-circle>
+      <a-circle position="0 -0.3 0.036" radius="0.22" theta-length="180" color="#5F7F6E"></a-circle>
+    </a-entity>
+
+    <!-- Floor lamp with warm light -->
+    <a-entity id="lamp" position="2 0 -3.4">
+      <a-cylinder position="0 0.02 0" radius="0.18" height="0.04" color="#3A2A1E"></a-cylinder>
+      <a-cylinder position="0 0.85 0" radius="0.02" height="1.7" color="#3A2A1E"></a-cylinder>
+      <a-cone position="0 1.8 0" radius-bottom="0.28" radius-top="0.16" height="0.36" material="color: #FFE3B0; emissive: #FFC877; emissiveIntensity: 0.6"></a-cone>
+      <a-light type="point" position="-0.25 1.75 0.35" color="#FFC98A" intensity="1.8" distance="5"></a-light>
+    </a-entity>
+
+    <!-- Side table with a cup -->
+    <a-entity id="side-table" position="-0.05 0 -2.5">
+      <a-cylinder position="0 0.5 0" radius="0.26" height="0.04" color="#8A6242"></a-cylinder>
+      <a-cylinder position="0 0.25 0" radius="0.03" height="0.5" color="#3A2A1E"></a-cylinder>
+      <a-cylinder position="0 0.03 0" radius="0.16" height="0.03" color="#3A2A1E"></a-cylinder>
+      <a-cylinder position="0.06 0.57 0.02" radius="0.05" height="0.1" color="#F7F0E2"></a-cylinder>
+      <a-box position="-0.09 0.54 0" rotation="0 20 0" width="0.18" height="0.04" depth="0.24" color="#5F7F6E"></a-box>
+    </a-entity>
+
+    <!-- Plant, moving gently -->
+    <a-entity id="plant" position="-1.95 0 -3.3">
+      <a-cone position="0 0.2 0" radius-bottom="0.16" radius-top="0.23" height="0.4" color="#D9793F"></a-cone>
+      <a-entity position="0 0.4 0" animation="property: rotation; from: 0 0 -2; to: 0 0 2; dur: 3000; dir: alternate; loop: true; easing: easeInOutSine">
+        <a-sphere position="0 0.45 0" scale="0.09 0.45 0.04" radius="1" color="#3F7D4E"></a-sphere>
+        <a-sphere position="-0.2 0.36 0" rotation="0 0 30" scale="0.09 0.4 0.04" radius="1" color="#4E9160"></a-sphere>
+        <a-sphere position="0.2 0.36 0" rotation="0 0 -30" scale="0.09 0.4 0.04" radius="1" color="#4E9160"></a-sphere>
+        <a-sphere position="-0.26 0.2 0.08" rotation="0 0 58" scale="0.08 0.32 0.04" radius="1" color="#3F7D4E"></a-sphere>
+        <a-sphere position="0.26 0.2 0.08" rotation="0 0 -58" scale="0.08 0.32 0.04" radius="1" color="#3F7D4E"></a-sphere>
+      </a-entity>
+    </a-entity>
+
+    <!-- Room lighting -->
+    <a-light type="ambient" color="#FFF6EA" intensity="1.7"></a-light>
+    <a-light type="directional" color="#FFFFFF" intensity="1.2" position="-1 2.5 3"></a-light>
+
+    <a-camera position="0 1.6 0" look-controls wasd-controls="acceleration: 18"></a-camera>
+  </a-scene>
+</body>
+</html>
